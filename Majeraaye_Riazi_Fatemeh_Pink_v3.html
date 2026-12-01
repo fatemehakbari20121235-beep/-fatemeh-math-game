@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ماجراجویی ریاضی | فاطمه</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,#ffd1e8 0 7%,transparent 8%),
+    radial-gradient(circle at 90% 15%,#f8c5e1 0 8%,transparent 9%),
+    radial-gradient(circle at 20% 85%,#fbc9e4 0 9%,transparent 10%),
+    linear-gradient(135deg,#fff1f8,#ffd6ea 45%,#fff5fb);
+  min-height:100vh;color:#762653;overflow-x:hidden;
+}
+body:before{
+ content:"♡  ✦  🌸  🎀  ♡  ✨  🌷  ♡  ✦  🎀  🌸";
+ position:fixed;inset:0;pointer-events:none;opacity:.22;
+ font-size:30px;line-height:90px;word-spacing:25px;z-index:0;
+}
+.container{width:min(94%,900px);margin:auto;position:relative;z-index:1;padding:20px 0 35px}
+.screen{display:none}.screen.active{display:block}
+.card{
+ background:rgba(255,255,255,.82);border:4px solid #f59bc5;
+ border-radius:32px;box-shadow:0 12px 30px rgba(185,65,123,.18);
+ backdrop-filter:blur(8px);padding:24px;
+}
+.home{text-align:center;padding:35px 20px}
+.logo{
+ display:inline-block;background:linear-gradient(135deg,#ff73b2,#d94288);
+ color:#fff;border:5px solid #fff0f8;border-radius:28px;
+ padding:16px 30px;font-size:34px;font-weight:900;
+ box-shadow:0 8px 18px rgba(201,56,123,.28);
+ transform:rotate(-2deg);
+}
+.creator{
+ margin:18px auto;background:#fff0f8;border:3px dashed #ef82b5;
+ border-radius:20px;padding:10px;width:max-content;font-weight:bold;
+}
+.girl{font-size:92px;margin:12px 0 5px;filter:drop-shadow(0 6px 5px #e99abe)}
+.subtitle{font-size:18px;font-weight:bold;color:#9b4773;margin:10px}
+.btn{
+ display:block;width:min(90%,420px);margin:14px auto;padding:16px;
+ border:0;border-radius:22px;background:linear-gradient(135deg,#ff8fc5,#df4d91);
+ color:#fff;font-size:19px;font-weight:900;cursor:pointer;
+ box-shadow:0 7px 0 #b93673,0 12px 22px rgba(193,55,117,.2);
+}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #b93673}
+.btn.secondary{background:#fff0f8;color:#b43e76;border:3px solid #ef8cba;box-shadow:none}
+.decor{font-size:25px;letter-spacing:10px;margin:10px}
+.top{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ background:#fff0f8;border:3px solid #f29bc4;border-radius:22px;padding:12px 16px;
+ font-weight:900
+}
+.hearts{font-size:23px;white-space:nowrap}
+.progress{height:16px;background:#ffe0ef;border-radius:20px;margin:16px 0;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,#ff6eae,#d9468b);border-radius:20px;transition:.3s}
+.question{text-align:center}
+.qtitle{
+ display:inline-block;background:linear-gradient(135deg,#ff91c4,#e85a99);
+ color:#fff;border-radius:20px;padding:10px 24px;font-weight:900;margin-bottom:15px
+}
+.question h2{font-size:24px;line-height:1.9;margin:10px auto;max-width:760px}
+.character{font-size:70px;margin:2px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+.answer{
+ background:#fff7fb;border:3px solid #efa0c7;border-radius:20px;
+ padding:16px 8px;font-size:20px;font-weight:bold;color:#7e2855;cursor:pointer;
+ box-shadow:0 4px 10px rgba(190,72,125,.12)
+}
+.answer:hover{transform:translateY(-2px);background:#ffe5f1}
+.answer.correct{background:#dff8e9;border-color:#49b879;color:#207046}
+.answer.wrong{background:#ffe0e0;border-color:#e66a6a;color:#9d2929}
+.feedback{min-height:42px;font-size:19px;font-weight:900;margin-top:16px}
+.next{display:none}
+.report{text-align:center}
+.trophy{font-size:90px}
+.score{
+ font-size:42px;font-weight:1000;color:#d83f88;
+ background:#fff0f8;border-radius:25px;padding:12px 25px;display:inline-block
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.stat{background:#fff0f8;border:2px solid #f2a0c6;border-radius:20px;padding:15px;font-weight:bold}
+.message{font-size:20px;font-weight:900;line-height:1.8}
+.small{font-size:13px;color:#a35b7f;margin-top:12px}
+@media(max-width:600px){
+ .logo{font-size:27px}.girl{font-size:75px}
+ .question h2{font-size:19px}
+ .answers{grid-template-columns:1fr}
+ .card{padding:16px}
+ .top{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<section id="home" class="screen active">
+ <div class="card home">
+  <div class="decor">🌸 🎀 💗 ✨ 🌷</div>
+  <div class="logo">🎀 ماجراجویی ریاضی 🎀</div>
+  <div class="girl">🧕🏻</div>
+  <div class="subtitle">جبر و معادله • ریاضی هفتم</div>
+  <div class="creator">🌷 ساخته شده توسط: فاطمه 🌷</div>
+  <p>در ۱۵ مرحله به سؤال‌های ریاضی جواب بده و ستاره جمع کن! ⭐</p>
+  <button class="btn" onclick="startGame()">▶️ شروع بازی</button>
+  <button class="btn secondary" onclick="showReport()">🏆 کارنامه</button>
+  <div class="decor">💗 🌸 💕 🎀 ✨</div>
+ </div>
+</section>
+
+<section id="game" class="screen">
+ <div class="top">
+  <span id="stage">مرحله ۱ از ۱۵</span>
+  <span id="hearts" class="hearts">❤️❤️❤️</span>
+  <span id="points">⭐ ۰</span>
+ </div>
+ <div class="progress"><div id="bar" style="width:6.66%"></div></div>
+
+ <div class="card question">
+  <div class="character">🧕🏻 ✏️</div>
+  <div class="qtitle">🧠 معمای این مرحله</div>
+  <h2 id="question"></h2>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="btn next" id="nextBtn" onclick="nextQuestion()">مرحله بعدی ➜</button>
+ </div>
+</section>
+
+<section id="report" class="screen">
+ <div class="card report">
+  <div class="decor">🌸 ✨ 🎀 ✨ 🌸</div>
+  <div class="trophy">🏆</div>
+  <h1>کارنامه نهایی</h1>
+  <div class="score" id="finalScore">۰ از ۱۵۰</div>
+  <div class="stats">
+   <div class="stat">✅ درست<br><span id="correctCount">۰</span></div>
+   <div class="stat">❌ نادرست<br><span id="wrongCount">۰</span></div>
+  </div>
+  <div class="message" id="message"></div>
+  <div class="creator">💗 سازنده: فاطمه 💗</div>
+  <button class="btn" onclick="startGame()">🔄 دوباره بازی کن</button>
+  <button class="btn secondary" onclick="goHome()">🏠 بازگشت به منو</button>
+ </div>
+</section>
+
+</div>
+
+<script>
+const questions=[
+ {q:"اگر x = 5 باشد، مقدار 3x + 3 چند است؟",a:["10","12","18","20"],c:2},
+ {q:"اگر x = 4 باشد، مقدار 2x + 7 چند است؟",a:["11","15","16","18"],c:1},
+ {q:"عبارت «سه برابر یک عدد به علاوه ۲» کدام است؟",a:["x+3","3x+2","3(x+2)","2x+3"],c:1},
+ {q:"کدام عبارت هم‌جنس 7x است؟",a:["7y","-3x","x²","7"],c:1},
+ {q:"حاصل 5x + 2x چیست؟",a:["7","7x","10x","3x"],c:1},
+ {q:"اگر x = 3 باشد، مقدار x + 8 چند است؟",a:["9","10","11","12"],c:2},
+ {q:"کدام گزینه یک معادله است؟",a:["3x+2","5x","x+4=10","7"],c:2},
+ {q:"جواب معادله x + 6 = 14 چیست؟",a:["6","7","8","9"],c:2},
+ {q:"جواب معادله 2x = 18 چیست؟",a:["7","8","9","10"],c:2},
+ {q:"اگر 3x = 21 باشد، x چند است؟",a:["6","7","8","9"],c:1},
+ {q:"حاصل 9x - 4x چیست؟",a:["5","5x","13x","36x"],c:1},
+ {q:"در عبارت 8x + 3، عدد 8 چه نام دارد؟",a:["جمله ثابت","ضریب","متغیر","معادله"],c:1},
+ {q:"اگر x=2 باشد، 4x+1 چند می‌شود؟",a:["7","8","9","10"],c:0},
+ {q:"جواب معادله x - 5 = 9 چیست؟",a:["3","4","14","15"],c:2},
+ {q:"حاصل 2x + 3x - x چیست؟",a:["4x","5x","6x","x"],c:0}
+];
+
+let index=0,correct=0,wrong=0,points=0,hearts=3;
+
+function fa(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
+function startGame(){
+ index=0;correct=0;wrong=0;points=0;hearts=3;
+ document.getElementById("home").classList.remove("active");
+ document.getElementById("report").classList.remove("active");
+ document.getElementById("game").classList.add("active");
+ render();
+}
+function render(){
+ const q=questions[index];
+ document.getElementById("stage").textContent=`مرحله ${fa(index+1)} از ۱۵`;
+ document.getElementById("points").textContent=`⭐ ${fa(points)}`;
+ document.getElementById("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);
+ document.getElementById("bar").style.width=((index+1)/15*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach((ans,i)=>{
+  const b=document.createElement("button");
+  b.className="answer";
+  b.textContent=ans;
+  b.onclick=()=>answer(i,b);
+  box.appendChild(b);
+ });
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").style.display="none";
+}
+function answer(i,btn){
+ const q=questions[index];
+ document.querySelectorAll(".answer").forEach(x=>x.disabled=true);
+ if(i===q.c){
+  correct++;points+=10;btn.classList.add("correct");
+  document.getElementById("feedback").textContent="🎉 آفرین! جواب درست بود +۱۰ امتیاز ⭐";
+ }else{
+  wrong++;hearts=Math.max(0,hearts-1);btn.classList.add("wrong");
+  document.querySelectorAll(".answer")[q.c].classList.add("correct");
+  document.getElementById("feedback").textContent="💗 اشکالی نداره! جواب درست مشخص شد.";
+ }
+ document.getElementById("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);
+ document.getElementById("points").textContent=`⭐ ${fa(points)}`;
+ const next=document.getElementById("nextBtn");
+ next.style.display="block";
+ next.textContent=index===14?"🏆 دیدن کارنامه":"مرحله بعدی ➜";
+}
+function nextQuestion(){
+ if(index===14){showReport();return}
+ index++;render();
+}
+function showReport(){
+ document.getElementById("game").classList.remove("active");
+ document.getElementById("home").classList.remove("active");
+ document.getElementById("report").classList.add("active");
+ document.getElementById("finalScore").textContent=`${fa(points)} از ۱۵۰`;
+ document.getElementById("correctCount").textContent=fa(correct);
+ document.getElementById("wrongCount").textContent=fa(wrong);
+ let m=correct>=13?"🌟 فوق‌العاده بود! تو یک قهرمان ریاضی هستی!":
+       correct>=10?"🎀 خیلی خوب بود! فقط چند سؤال دیگه تمرین کن.":
+       "🌷 خوب تلاش کردی! با کمی تمرین بهتر هم می‌شی.";
+ document.getElementById("message").textContent=m;
+}
+function goHome(){
+ document.getElementById("report").classList.remove("active");
+ document.getElementById("game").classList.remove("active");
+ document.getElementById("home").classList.add("active");
+}
+</script>
+</body>
+</html>
